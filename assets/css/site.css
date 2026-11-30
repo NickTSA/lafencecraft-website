@@ -772,7 +772,7 @@ tbody tr:nth-child(even){background:rgba(12,24,43,.025)}
 
 /* ---------- video card: click-to-play facade for embedded video (e.g. YouTube Shorts) ---------- */
 .video-card{
-  position:relative;display:block;aspect-ratio:9/16;max-width:300px;margin-inline:auto;
+  position:relative;display:block;aspect-ratio:9/16;width:100%;max-width:300px;margin-inline:auto;
   border-radius:var(--r);overflow:hidden;background:var(--navy);border:1px solid var(--line);
   box-shadow:var(--shadow-lg);text-decoration:none;
 }

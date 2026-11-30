@@ -800,8 +800,11 @@ const PRICING = {
       white:     { label: "White" },
       charcoal:  { label: "Charcoal Gray" }
     },
-    // Aluminum is priced by area, not a flat per-foot rate: length x height x rate
+    // Aluminum is priced by area, not a flat per-foot rate: length x height x rate.
+    // Fences under 4 ft tall use the higher short-fence rate.
     ratePerSqFt: 30,
+    shortRatePerSqFt: 35,
+    shortBelowFt: 4,
     gates: { pedestrian: 2100, large_swing: 3900, double: 4400 }
   },
   wood: {
@@ -993,7 +996,7 @@ const materialIcons = {
 function priceRangeForMaterial(mat){
   const TARGET_HIGH = 7;
   if(mat.ratePerSqFt){
-    return { low: mat.ratePerSqFt * 2, high: mat.ratePerSqFt * TARGET_HIGH, capHeight: TARGET_HIGH };
+    return { low: sqFtRate(mat, 2) * 2, high: sqFtRate(mat, TARGET_HIGH) * TARGET_HIGH, capHeight: TARGET_HIGH };
   }
   // find the cheapest variant (by its lowest-height rate)
   let cheapestKey = null, cheapestVal = Infinity;
@@ -1095,7 +1098,7 @@ function variantPriceRange(mat, v){
     return `$${v.rates[lowH].toFixed(0)}–$${v.rates[highH].toFixed(0)}/ft`;
   }
   if(mat.ratePerSqFt){
-    return `$${(mat.ratePerSqFt * 2).toFixed(0)}–$${(mat.ratePerSqFt * TARGET_HIGH).toFixed(0)}/ft`;
+    return `$${(sqFtRate(mat, 2) * 2).toFixed(0)}–$${(sqFtRate(mat, TARGET_HIGH) * TARGET_HIGH).toFixed(0)}/ft`;
   }
   return '';
 }
@@ -1983,11 +1986,14 @@ function gatesTotal(){
   }, 0);
 }
 
+function sqFtRate(mat, h){
+  return (mat.shortRatePerSqFt && h < mat.shortBelowFt) ? mat.shortRatePerSqFt : mat.ratePerSqFt;
+}
 function currentPerFoot(){
   const mat = PRICING[state.material];
   if(mat.ratePerSqFt){
     // Aluminum: length x height x rate
-    return mat.ratePerSqFt * state.height;
+    return sqFtRate(mat, state.height) * state.height;
   }
   const variant = mat.variants[state.variant];
   return variant.rates[state.height];
