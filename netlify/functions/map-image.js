@@ -28,7 +28,7 @@ exports.handler = async (event) => {
   if (!encs.length) return { statusCode: 400, body: "Missing path" };
   if (encs.length > MAX_PATHS) return { statusCode: 400, body: "Too many paths" };
 
-  // Build one `path=` parameter per drawn line, keeping each line's colour.
+  // Build one `path=` parameter per drawn line, keeping each line's color.
   const parts = [];
   encs.forEach((enc, i) => {
     if (typeof enc !== "string" || !enc.length || enc.length > MAX_ENC_LENGTH) return;

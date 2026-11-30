@@ -1,4 +1,4 @@
-/* LA Fence Craft — site behaviour. No dependencies. */
+/* LA Fence Craft — site behavior. No dependencies. */
 (function () {
   'use strict';
 
