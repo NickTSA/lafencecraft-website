@@ -687,6 +687,7 @@ tbody tr:nth-child(even){background:rgba(12,24,43,.025)}
 .filters--mat button[aria-pressed=true]{background:var(--rust-btn);border-color:var(--rust-btn)}
 .load-more-row{display:flex;justify-content:center;margin-top:2rem}
 .load-more-row .btn{min-width:220px}
+.load-more-row .btn[hidden]{display:none}
 
 /* ---------- lightbox ---------- */
 .lb-trigger{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}

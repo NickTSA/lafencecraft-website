@@ -360,6 +360,7 @@
       if (loadMoreBtn) {
         var remaining = matching - shown;
         loadMoreBtn.hidden = remaining <= 0;
+        if (remaining <= 0) loadMoreBtn.textContent = '';
         if (remaining > 0) loadMoreBtn.textContent = 'Show ' + Math.min(remaining, PAGE_SIZE) + ' more (' + remaining + ' left)';
       }
 
