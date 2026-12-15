@@ -1,3 +1,9 @@
+# --- lead app short links (staff only; Google login still required) ---
+/app   https://script.google.com/a/macros/lafencecraft.com/s/AKfycbzE4KqFgPgDKLyRmjDSwMamAmPJxrMWIhQ_eFLFqUh7UZxpMrEAAolIzaMM00Q4bPTI/exec  302
+/app/  https://script.google.com/a/macros/lafencecraft.com/s/AKfycbzE4KqFgPgDKLyRmjDSwMamAmPJxrMWIhQ_eFLFqUh7UZxpMrEAAolIzaMM00Q4bPTI/exec  302
+/rep   https://script.google.com/a/macros/lafencecraft.com/s/AKfycbzE4KqFgPgDKLyRmjDSwMamAmPJxrMWIhQ_eFLFqUh7UZxpMrEAAolIzaMM00Q4bPTI/exec?view=rep  302
+/rep/  https://script.google.com/a/macros/lafencecraft.com/s/AKfycbzE4KqFgPgDKLyRmjDSwMamAmPJxrMWIhQ_eFLFqUh7UZxpMrEAAolIzaMM00Q4bPTI/exec?view=rep  302
+
 # --- live WordPress content pages ---
 /portfolio/  /projects/  301
 /about/  /about-us/  301
